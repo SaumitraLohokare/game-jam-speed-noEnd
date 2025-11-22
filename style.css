@@ -1,0 +1,347 @@
+:root {
+    --bg: #0f1724;
+    --panel: #0b1220;
+    --muted: #9aa6b2;
+    --accent: #4c6ef5;
+    --green: #35a36f;
+    --red: #f44336;
+    --text: #e6eef8;
+}
+
+/* Base reset */
+html,
+body {
+    height: 100%;
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, Arial;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Top bar */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0c1a2b;
+    color: var(--text);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    height: 50px;
+}
+
+.tab {
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: var(--text);
+}
+
+.tab:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tab.active {
+    border-bottom: 3px solid var(--accent);
+}
+
+/* Player coins display */
+.player-coins {
+    font-weight: bold;
+    font-size: 16px;
+    color: #ffd700;
+    padding: 0 20px;
+}
+
+/* Tab content */
+.tab-content {
+    display: none;
+    margin-top: 50px;
+    flex-direction: column;
+}
+
+.tab-content.active {
+    display: flex;
+}
+
+.app {
+    flex: 1;
+    display: flex;
+    background: var(--bg);
+}
+
+/* Common panel styling */
+.panel {
+    background: linear-gradient(180deg, rgba(20, 28, 44, 0.95), rgba(15, 23, 36, 0.95));
+    border-radius: 12px;
+    padding: 16px;
+    margin: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-sizing: border-box;
+    color: var(--text);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow-y: auto;
+}
+
+.panel h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text);
+}
+
+.panel .upgrade-list,
+.panel .company-list,
+.panel .portfolio-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Panel items */
+.panel .upgrade,
+.panel .portfolio-item,
+.panel .company {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    transition: all 0.2s;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.panel .upgrade:hover,
+.panel .portfolio-item:hover,
+.panel .company:hover {
+    background: rgba(76, 110, 245, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+/* Main content */
+.main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.center-stack {
+    text-align: center;
+}
+
+#coinCount {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.big-btn {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #4c6ef5, #6b8bff);
+    color: white;
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    user-select: none;
+    border: none;
+    transition: transform 0.1s, box-shadow 0.1s;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.big-btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.small-note {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Buttons */
+button {
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(0.2);
+}
+
+.buy-btn {
+    background: linear-gradient(145deg, #4c6ef5, #6b8bff);
+    color: #fff;
+}
+
+.buy-btn.enabled:hover {
+    background: linear-gradient(145deg, #6b8bff, #4c6ef5);
+}
+
+.sell-btn {
+    background: var(--red);
+    color: #fff;
+}
+
+.sell-btn.enabled:hover {
+    background: #e53935;
+}
+
+/* Market chart */
+.market-main-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.chart-container {
+    width: 100%;
+    height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    background: linear-gradient(180deg, #0c1a2b, #101f38);
+}
+
+.chart-info-panel {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: rgba(20, 28, 44, 0.9);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.chart-info-panel div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.chart-info-panel span {
+    font-weight: bold;
+    margin-top: 2px;
+}
+
+/* Positive / negative stats */
+.stat-positive {
+    color: #4caf50 !important;
+    font-weight: bold;
+}
+
+.stat-negative {
+    color: var(--red) !important;
+    font-weight: bold;
+}
+
+/* Placeholder text */
+.placeholder {
+    margin: auto;
+    color: var(--text);
+    font-size: 24px;
+}
+
+/* Portfolio panel */
+.portfolio-panel {
+    width: 240px;
+    background: linear-gradient(180deg, rgba(20, 28, 44, 0.95), rgba(15, 23, 36, 0.95));
+    padding: 12px;
+    border-radius: 12px;
+    overflow-y: auto;
+    max-height: calc(100vh - 60px);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-left: 12px;
+}
+
+.portfolio-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    background: rgba(30, 38, 60, 0.85);
+    border-radius: 8px;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.portfolio-item span {
+    font-size: 13px;
+}
+
+.portfolio-total {
+    padding: 8px 10px;
+    background: rgba(76, 110, 245, 0.2);
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+/* Keep panels consistent */
+.upgrade-panel,
+.company-panel,
+.portfolio-panel {
+    background: linear-gradient(180deg, rgba(20, 28, 44, 0.95), rgba(15, 23, 36, 0.95));
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px;
+}
+
+/* Responsive */
+@media (max-width:760px) {
+
+    .upgrade-panel,
+    .company-panel,
+    .portfolio-panel {
+        display: none;
+    }
+
+    .big-btn {
+        width: 200px;
+        height: 200px;
+    }
+}

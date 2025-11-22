@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Coin Clicker with Tabs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Top bar with tabs and coins -->
+    <div class="top-bar">
+        <div class="tabs">
+            <div class="tab active" data-tab="home">Home</div>
+            <div class="tab" data-tab="market">Market</div>
+            <div class="tab" data-tab="news">News</div>
+        </div>
+        <div class="player-coins" id="playerCoins">0</div>
+    </div>
+
+    <!-- Home tab -->
+    <div id="home" class="tab-content active">
+        <div class="app">
+            <aside class="upgrade-panel panel" aria-label="Upgrades">
+                <h2>Upgrades</h2>
+                <div class="upgrade-list" id="upgradeList"></div>
+            </aside>
+
+            <main class="main">
+                <div class="center-stack">
+                    <div id="coinCount">0</div>
+                    <div class="big-btn" id="bigBtn" role="button" tabindex="0">+1</div>
+                    <div class="small-note">Coins per click: <span id="perClick">1</span></div>
+                </div>
+            </main>
+
+            <aside class="portfolio-panel panel" aria-label="Portfolio">
+                <h2>Portfolio</h2>
+                <div class="portfolio-list" id="portfolioList"></div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Market tab -->
+    <div id="market" class="tab-content">
+        <div class="app">
+            <aside class="company-panel panel" aria-label="Companies" id="companyPanel">
+                <h2>Companies</h2>
+                <div class="company-list" id="companyList"></div>
+            </aside>
+
+            <main class="main" id="marketMain">
+                <div class="market-main-wrapper">
+                    <div class="chart-container" id="chartContainer"></div>
+                    <div class="chart-info-panel panel" id="chartInfoPanel">
+                        <div>Current Price: <span id="currentPrice">-</span></div>
+                        <div>30-Day MA: <span id="ma30">-</span></div>
+                        <div>7-Day MA: <span id="ma7">-</span></div>
+                        <div>Daily Change: <span id="dailyChange">-</span></div>
+                        <div>% Change: <span id="percentChange">-</span></div>
+                        <div>High: <span id="highPrice">-</span></div>
+                        <div>Low: <span id="lowPrice">-</span></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- News tab -->
+    <div id="news" class="tab-content">
+        <div class="placeholder">Latest News will appear here.</div>
+    </div>
+
+    <!-- Lightweight Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
